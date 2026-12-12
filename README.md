@@ -22,7 +22,7 @@ Aplikasi desktop kasir sederhana berbasis **Java Swing** yang dirancang untuk me
 ## 👤 Identitas Mahasiswa
 | Informasi | Keterangan |
 | :--- | :--- |
-| **Nama** | Lalu Hajiril Akbar |
+| **Nama** | Lalu Hajiril Akbar|
 | **NIM** | `F1D02510066` |
 | **Mata Kuliah** | Pemrograman Berorientasi Objek (PBO) |
 | **Repository** | [F1D02510066_TugasGUI](https://github.com/laluhajirilakbar-byte/F1D02510066_TugasGUI) |
@@ -60,3 +60,51 @@ Aplikasi desktop kasir sederhana berbasis **Java Swing** yang dirancang untuk me
 **Rumus Perhitungan Total Bayar:**
 ```text
 Total Bayar = (Harga Menu Utama × Jumlah Porsi) + Total Harga Tambahan
+```
+
+---
+
+## 🧩 Komponen Java Swing yang Digunakan
+
+| Komponen | Fungsi dalam Aplikasi |
+| :--- | :--- |
+| `JFrame` & `JPanel` | Container utama berukuran `790 × 560` (non-resizable) dan panel header aplikasi. |
+| `JMenuBar`, `JMenu`, `JMenuItem` | Navigasi bar atas (*File* → Reset Form, Keluar; *Info* → Tentang Program). |
+| `JTextField` & `JPasswordField` | Input teks untuk nama pembeli dan input tertutup untuk PIN kasir. |
+| `JRadioButton` & `ButtonGroup` | Pilihan tunggal tipe pesanan (*Makan Sini* sebagai default, atau *Bungkus*). |
+| `JComboBox` | Dropdown untuk memilih 4 menu utama beserta harganya. |
+| `JSpinner` | Pengatur jumlah porsi dengan batas minimum `1` dan maksimum `20`. |
+| `JCheckBox` | Pilihan ganda untuk menu tambahan (Es Teh, Kerupuk, Telur Dadar). |
+| `JSlider` | Pengatur level kepedasan dari skala `0` sampai `5` (default `1`) lengkap dengan angka dan tick. |
+| `JTextArea` & `JScrollPane` | Input catatan pembeli (dengan *line wrap*) dan tampilan struk pesanan terakhir. |
+| `JTable` & `DefaultTableModel` | Menampilkan riwayat pesanan dengan kolom: *Pembeli, Menu, Qty, Tipe, Total (Rp)*. |
+| `JButton` & `ActionListener` | Menangani klik tombol **Pesan**, **Reset**, **Keluar**, dan **Hapus Baris Terpilih**. |
+| `JOptionPane` | Menampilkan notifikasi sukses, peringatan validasi, info program, dan konfirmasi keluar. |
+
+---
+
+## ⚙️ Struktur Method & Logika Program
+
+Seluruh logika berada di dalam kelas `KasirKantinGUI` yang mewarisi `JFrame` dan mengimplementasikan `ActionListener`:
+
+* `KasirKantinGUI()` — Constructor yang mengatur properti jendela, palet warna antarmuka, layout komponen, dan elemen tabel.
+* `tampilkan()` — Mendaftarkan `ActionListener` ke seluruh tombol serta menu bar, lalu menampilkan jendela aplikasi.
+* `actionPerformed(ActionEvent e)` — Pusat penanganan *event* yang mengarahkan aksi tombol/menu ke method terkait.
+* `prosesPesanan()` — Memvalidasi input, menghitung total bayar, mencetak struk, menambahkan data ke `JTable`, dan memperbarui omzet.
+* `resetForm()` — Mengembalikan seluruh kolom input ke nilai awal dan mengarahkan kursor kembali ke kolom *Nama Pembeli*.
+* `hapusPesanan()` — Menghapus baris yang sedang dipilih pada `JTable` dan menghitung ulang total omzet.
+* `hitungTotalOmzet()` — Menjumlahkan seluruh nilai pada kolom `Total (Rp)` di dalam tabel riwayat.
+* `keluarAplikasi()` — Menampilkan dialog konfirmasi sebelum menghentikan program dengan `System.exit(0)`.
+
+---
+
+## 🚀 Cara Menjalankan Program
+
+### Prasyarat
+Pastikan **Java Development Kit (JDK)** sudah terinstal di perangkatmu. Cek dengan perintah:
+```bash
+java -version
+```
+
+### Langkah Menjalankan
+1. **Clone repository ini:**
