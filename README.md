@@ -22,7 +22,7 @@ Aplikasi desktop kasir sederhana berbasis **Java Swing** yang dirancang untuk me
 ## 👤 Identitas Mahasiswa
 | Informasi | Keterangan |
 | :--- | :--- |
-| **Nama** | Lalu Hajiril Akbar|
+| **Nama** | Lalu Hajiril Akbar |
 | **NIM** | `F1D02510066` |
 | **Mata Kuliah** | Pemrograman Berorientasi Objek (PBO) |
 | **Repository** | [F1D02510066_TugasGUI](https://github.com/laluhajirilakbar-byte/F1D02510066_TugasGUI) |
@@ -108,3 +108,29 @@ java -version
 
 ### Langkah Menjalankan
 1. **Clone repository ini:**
+   ```bash
+   git clone https://github.com/laluhajirilakbar-byte/F1D02510066_TugasGUI.git
+   ```
+2. **Masuk ke direktori proyek:**
+   ```bash
+   cd F1D02510066_TugasGUI
+   ```
+3. **Compile file Java:**
+   ```bash
+   javac KasirKantinGUI.java
+   ```
+4. **Jalankan aplikasi:**
+   ```bash
+   java KasirKantinGUI
+   ```
+
+---
+
+## 📖 Panduan Penggunaan
+1. Masukkan **Nama Pembeli** dan **PIN Kasir**.
+2. Pilih **Tipe Pesanan**, **Menu**, **Jumlah Porsi**, **Tambahan** (opsional), **Level Pedas**, dan **Catatan** (opsional).
+3. Klik tombol **Pesan** (hijau) untuk memproses transaksi. Struk akan muncul di kanan atas dan data masuk ke tabel riwayat.
+4. Klik tombol **Reset** (oranye) atau menu *File → Reset Form* untuk membersihkan form bagi pembeli berikutnya.
+5. Jika ingin membatalkan transaksi tertentu, klik barisnya di tabel **Riwayat Pesanan** lalu tekan **Hapus Baris Terpilih**.
+6. Klik **Keluar** (merah) atau *File → Keluar* untuk menutup aplikasi.
+
