@@ -10,9 +10,11 @@ Aplikasi desktop kasir sederhana berbasis **Java Swing** yang dirancang untuk me
 
 ## 📋 Daftar Isi
 - [Identitas Mahasiswa](#-identitas-mahasiswa)
+- [Screenshot Aplikasi](#-screenshot-aplikasi)
+- [5 Komponen Utama GUI (Class / Interface)](#-5-komponen-utama-gui-class--interface)
 - [Fitur Utama](#-fitur-utama)
 - [Daftar Menu & Perhitungan Harga](#-daftar-menu--perhitungan-harga)
-- [Komponen Java Swing yang Digunakan](#-komponen-java-swing-yang-digunakan)
+- [Komponen Pendukung Lainnya](#-komponen-pendukung-lainnya)
 - [Struktur Method & Logika Program](#-struktur-method--logika-program)
 - [Cara Menjalankan Program](#-cara-menjalankan-program)
 - [Panduan Penggunaan](#-panduan-penggunaan)
@@ -26,6 +28,31 @@ Aplikasi desktop kasir sederhana berbasis **Java Swing** yang dirancang untuk me
 | **NIM** | `F1D02510066` |
 | **Mata Kuliah** | Pemrograman Berorientasi Objek (PBO) |
 | **Repository** | [F1D02510066_TugasGUI](https://github.com/laluhajirilakbar-byte/F1D02510066_TugasGUI) |
+
+---
+## 🖼️ Screenshot Aplikasi
+
+### 1. Tampilan Awal Aplikasi (Form Input Pesanan)
+![Tampilan Awal Aplikasi](Screenshot1.png)
+
+### 2. Tampilan Setelah Pesanan Diproses (Struk & Riwayat Transaksi)
+![Tampilan Hasil Transaksi](Screenshot2.png)
+---
+
+## 🧩 5 Komponen Utama GUI (Class / Interface)
+
+Berikut adalah 5 komponen utama (beserta jenis *class* atau *interface*-nya) yang menjadi fondasi dalam aplikasi `KasirKantinGUI`:
+
+1. **`JFrame` (`Class` — `javax.swing.JFrame`)**
+   Berfungsi sebagai *top-level container* (jendela utama) aplikasi. Kelas `KasirKantinGUI` mewarisi (`extends`) `JFrame` untuk mengatur judul jendela, ukuran (`790 × 560`), posisi di tengah layar, warna latar belakang, serta menampung seluruh komponen GUI di dalamnya.
+2. **`ActionListener` (`Interface` — `java.awt.event.ActionListener`)**
+   Berfungsi sebagai penghubung interaksi pengguna (*event handling*). Kelas `KasirKantinGUI` mengimplementasikan (`implements`) *interface* ini melalui *method* `actionPerformed(ActionEvent e)` untuk merespons klik pada tombol (**Pesan**, **Reset**, **Hapus**, **Keluar**) serta item pada menu bar.
+3. **`JTable` & `DefaultTableModel` (`Class` — `javax.swing.JTable`)**
+   Berfungsi untuk menampilkan data riwayat transaksi secara terstruktur dalam bentuk baris dan kolom (*Pembeli, Menu, Qty, Tipe, Total*). `DefaultTableModel` digunakan untuk menambah baris pesanan baru dan menghapus baris yang dipilih secara dinamis.
+4. **`JButton` (`Class` — `javax.swing.JButton`)**
+   Berfungsi sebagai tombol aksi utama bagi kasir untuk menjalankan perintah **Pesan**, **Reset**, **Hapus Baris Terpilih**, dan **Keluar** yang masing-masing terhubung dengan `ActionListener`.
+5. **`JOptionPane` (`Class` — `javax.swing.JOptionPane`)**
+   Berfungsi untuk menampilkan jendela dialog interaktif, seperti peringatan validasi input kosong (`WARNING_MESSAGE`), notifikasi transaksi berhasil (`INFORMATION_MESSAGE`), info program, serta konfirmasi keluar aplikasi (`YES_NO_OPTION`).
 
 ---
 
@@ -64,11 +91,11 @@ Total Bayar = (Harga Menu Utama × Jumlah Porsi) + Total Harga Tambahan
 
 ---
 
-## 🧩 Komponen Java Swing yang Digunakan
+## 🛠️ Komponen Pendukung Lainnya
 
 | Komponen | Fungsi dalam Aplikasi |
 | :--- | :--- |
-| `JFrame` & `JPanel` | Container utama berukuran `790 × 560` (non-resizable) dan panel header aplikasi. |
+| `JPanel` | Panel header aplikasi di bagian atas jendela. |
 | `JMenuBar`, `JMenu`, `JMenuItem` | Navigasi bar atas (*File* → Reset Form, Keluar; *Info* → Tentang Program). |
 | `JTextField` & `JPasswordField` | Input teks untuk nama pembeli dan input tertutup untuk PIN kasir. |
 | `JRadioButton` & `ButtonGroup` | Pilihan tunggal tipe pesanan (*Makan Sini* sebagai default, atau *Bungkus*). |
@@ -77,9 +104,6 @@ Total Bayar = (Harga Menu Utama × Jumlah Porsi) + Total Harga Tambahan
 | `JCheckBox` | Pilihan ganda untuk menu tambahan (Es Teh, Kerupuk, Telur Dadar). |
 | `JSlider` | Pengatur level kepedasan dari skala `0` sampai `5` (default `1`) lengkap dengan angka dan tick. |
 | `JTextArea` & `JScrollPane` | Input catatan pembeli (dengan *line wrap*) dan tampilan struk pesanan terakhir. |
-| `JTable` & `DefaultTableModel` | Menampilkan riwayat pesanan dengan kolom: *Pembeli, Menu, Qty, Tipe, Total (Rp)*. |
-| `JButton` & `ActionListener` | Menangani klik tombol **Pesan**, **Reset**, **Keluar**, dan **Hapus Baris Terpilih**. |
-| `JOptionPane` | Menampilkan notifikasi sukses, peringatan validasi, info program, dan konfirmasi keluar. |
 
 ---
 
@@ -109,7 +133,7 @@ java -version
 ### Langkah Menjalankan
 1. **Clone repository ini:**
    ```bash
-   git clone https://github.com/laluhajirilakbar-byte/F1D02510066_TugasGUI.git
+   git clone [https://github.com/laluhajirilakbar-byte/F1D02510066_TugasGUI.git](https://github.com/laluhajirilakbar-byte/F1D02510066_TugasGUI.git)
    ```
 2. **Masuk ke direktori proyek:**
    ```bash
